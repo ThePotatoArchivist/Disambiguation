@@ -1,0 +1,24 @@
+license="MIT"
+issueTrackerURL="https://github.com/ThePotatoArchivist/Disambiguation/issues"
+
+[properties]
+"launchpad:placeholder"=true
+
+[[mods]]
+modId="disambiguation"
+version="${version}"
+displayName="Disambiguation"
+displayURL="https://modrinth.com/mod/disambiguation"
+logoFile="assets/disambiguation/icon.png"
+authors="ThePotatoArchivist"
+description='''
+Make the names of variant items like enchanted books unambiguous
+'''
+
+[[dependencies.disambiguation]]
+modId="launchpad"
+type="required"
+versionRange="*"
+ordering="NONE"
+side="BOTH"
+
