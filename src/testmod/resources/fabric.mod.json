@@ -1,0 +1,13 @@
+{
+	"schemaVersion": 1,
+	"id": "disambiguation-test",
+	"version": "1.0.0",
+	"entrypoints": {
+		"client": [
+			"archives.tater.disambiguation.test.DisambiguationTestClient"
+		],
+		"main": [
+			"archives.tater.disambiguation.test.DisambiguationTest"
+		]
+	}
+}
