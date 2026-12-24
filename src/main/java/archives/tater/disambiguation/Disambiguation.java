@@ -3,8 +3,10 @@ package archives.tater.disambiguation;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.loader.api.FabricLoader;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.Identifier;
 
 import folk.sisby.kaleido.lib.quiltconfig.api.values.TrackedValue;
@@ -16,6 +18,8 @@ import org.slf4j.LoggerFactory;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
+
+import static java.util.Objects.requireNonNull;
 
 public class Disambiguation implements ClientModInitializer {
 	public static final String MOD_ID = "disambiguation";
@@ -31,6 +35,8 @@ public class Disambiguation implements ClientModInitializer {
 			MOD_ID,
 			DisambiguationConfig.class
 	);
+
+	public static final TextColor GRAY = requireNonNull(TextColor.fromLegacyFormat(ChatFormatting.GRAY));
 
 	private static Set<DataComponentType<?>> titleComponents = parseComponentTypes(CONFIG.titleComponents);
 

@@ -10,6 +10,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentHolder;
 import net.minecraft.core.component.DataComponentType;
@@ -43,7 +44,7 @@ public abstract class ItemStackMixin implements DataComponentHolder {
             if (lines.size() != 1) continue;
 
 			var name = lines.getFirst();
-			if (name.getStyle().getColor() != TextColor.GRAY) return name;
+			if (name.getStyle().getColor() != Disambiguation.GRAY) return name;
             return name.copy().withStyle(style -> style.withColor((TextColor) null));
         }
 		return original.call();
@@ -74,6 +75,6 @@ public abstract class ItemStackMixin implements DataComponentHolder {
 			return;
 		}
 
-		componentConsumer.accept(getItem().getName((ItemStack) (Object) this).copy().withColor(TextColor.GRAY));
+		componentConsumer.accept(getItem().getName((ItemStack) (Object) this).copy().withStyle(ChatFormatting.GRAY));
 	}
 }
