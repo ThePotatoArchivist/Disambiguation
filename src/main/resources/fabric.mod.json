@@ -3,15 +3,15 @@
 	"id": "disambiguation",
 	"version": "${version}",
 	"name": "Disambiguation",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"description": "Make the names of variant items like enchanted books unambiguous",
 	"authors": [
-		"Me!"
+		"ThePotatoArchivist"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"homepage": "https://modrinth.com/mod/disambiguation",
+		"sources": "https://github.com/ThePotatoArchivist/Disambiguation"
 	},
-	"license": "CC0-1.0",
+	"license": "MIT",
 	"icon": "assets/disambiguation/icon.png",
 	"environment": "client",
 	"entrypoints": {
@@ -24,7 +24,7 @@
 	],
 	"depends": {
 		"fabricloader": ">=0.20.1",
-		"minecraft": "~26.4.1",
+		"minecraft": ">=26.3",
 		"java": ">=25",
 		"fabric-api": "*"
 	}
