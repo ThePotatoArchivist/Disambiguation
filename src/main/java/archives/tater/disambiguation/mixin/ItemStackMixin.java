@@ -1,6 +1,7 @@
 package archives.tater.disambiguation.mixin;
 
 import archives.tater.disambiguation.Disambiguation;
+import archives.tater.disambiguation.TooltipProviderGetters;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -54,7 +55,7 @@ public abstract class ItemStackMixin implements DataComponentHolder {
 		var component = components.get(type);
 		if (component == null) return null;
 
-		var getter = Disambiguation.getProviderGetter(type);
+		var getter = TooltipProviderGetters.getProviderGetter(type);
 		if (getter != null)
 			return getter.get(component);
 
