@@ -1,12 +1,14 @@
 package archives.tater.disambiguation.test;
 
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.item.v1.ItemComponentTooltipProviderRegistry;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
 
@@ -42,6 +44,8 @@ public final class DisambiguationTest implements ModInitializer {
 
     @Override
     public void onInitialize() {
-
+        ItemComponentTooltipProviderRegistry.addFirst(DisambiguationTest.TEST, component -> (context, consumer, flag, components) -> {
+            consumer.accept(Component.literal("hi"));
+        });
     }
 }
