@@ -23,6 +23,7 @@ import net.minecraft.world.item.component.TooltipProvider;
 import org.jspecify.annotations.Nullable;
 
 import java.util.LinkedList;
+import java.util.Objects;
 import java.util.function.Consumer;
 
 @Mixin(ItemStack.class)
@@ -43,7 +44,7 @@ public abstract class ItemStackMixin implements DataComponentHolder {
             if (lines.size() != 1) continue;
 
 			var name = lines.getFirst();
-			if (name.getStyle().getColor() != TextColor.GRAY) return name;
+			if (!Objects.equals(name.getStyle().getColor(), TextColor.GRAY)) return name;
             return name.copy().withStyle(style -> style.withColor((TextColor) null));
         }
 		return original.call();
