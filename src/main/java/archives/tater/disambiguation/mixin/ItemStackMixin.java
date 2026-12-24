@@ -1,7 +1,6 @@
 package archives.tater.disambiguation.mixin;
 
 import archives.tater.disambiguation.Disambiguation;
-import archives.tater.disambiguation.TooltipProviderGetters;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -52,21 +51,14 @@ public abstract class ItemStackMixin implements DataComponentHolder {
 
 	@Unique
     private <T> @Nullable TooltipProvider getProvider(DataComponentType<T> type, DataComponentGetter components) {
-		var component = components.get(type);
-		if (component == null) return null;
-
-		var getter = TooltipProviderGetters.getProviderGetter(type);
-		if (getter != null)
-			return getter.get(component);
-
-		if (component instanceof TooltipProvider tooltipProvider)
+        if (components.get(type) instanceof TooltipProvider tooltipProvider)
 			return tooltipProvider;
 
 		return null;
 	}
 
     @WrapOperation(
-			method = "addToTooltip(Lnet/minecraft/core/component/DataComponentType;Lnet/minecraft/world/item/component/TooltipProvider$Getter;Lnet/minecraft/world/item/Item$TooltipContext;Lnet/minecraft/world/item/component/TooltipDisplay;Ljava/util/function/Consumer;Lnet/minecraft/world/item/TooltipFlag;)V",
+			method = "addToTooltip",
 			at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/component/TooltipProvider;addToTooltip(Lnet/minecraft/world/item/Item$TooltipContext;Ljava/util/function/Consumer;Lnet/minecraft/world/item/TooltipFlag;Lnet/minecraft/core/component/DataComponentGetter;)V")
 	)
 	private void addItemName(TooltipProvider instance, Item.TooltipContext tooltipContext, Consumer<Component> componentConsumer, TooltipFlag tooltipFlag, DataComponentGetter dataComponentGetter, Operation<Void> original, DataComponentType<?> type) {

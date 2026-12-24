@@ -3,8 +3,6 @@
 	"package": "archives.tater.disambiguation.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
-		"TooltipProviderRegistryImplAccessor",
-		"TooltipProviderRegistryImplAccessor$TooltipPairMixin",
 		"ItemStackMixin"
 	],
 	"injectors": {
