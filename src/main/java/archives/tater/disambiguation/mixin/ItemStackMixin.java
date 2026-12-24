@@ -51,7 +51,14 @@ public abstract class ItemStackMixin implements DataComponentHolder {
 
 	@Unique
     private <T> @Nullable TooltipProvider getProvider(DataComponentType<T> type, DataComponentGetter components) {
-        if (components.get(type) instanceof TooltipProvider tooltipProvider)
+		var component = components.get(type);
+		if (component == null) return null;
+
+		var getter = Disambiguation.getProviderGetter(type);
+		if (getter != null)
+			return getter.get(component);
+
+		if (component instanceof TooltipProvider tooltipProvider)
 			return tooltipProvider;
 
 		return null;

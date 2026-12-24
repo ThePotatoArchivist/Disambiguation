@@ -1,19 +1,25 @@
 package archives.tater.disambiguation;
 
+import archives.tater.disambiguation.mixin.TooltipProviderRegistryImplAccessor;
+
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.loader.api.FabricLoader;
 
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.component.TooltipProvider;
 
+import com.google.common.collect.ImmutableMap;
 import folk.sisby.kaleido.lib.quiltconfig.api.values.TrackedValue;
 import folk.sisby.kaleido.lib.quiltconfig.api.values.ValueList;
 import org.jetbrains.annotations.Unmodifiable;
+import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -34,8 +40,33 @@ public class Disambiguation implements ClientModInitializer {
 
 	private static Set<DataComponentType<?>> titleComponents = parseComponentTypes(CONFIG.titleComponents);
 
+	private static @Nullable Map<DataComponentType<?>, TooltipProvider.Getter<?>> tooltipGetters;
+
 	public static @Unmodifiable Set<DataComponentType<?>> getTitleComponents() {
 		return titleComponents;
+	}
+
+	@SuppressWarnings("unchecked")
+    public static <T> TooltipProvider.@Nullable Getter<T> getProviderGetter(DataComponentType<T> type) {
+		if (tooltipGetters == null) {
+			var builder = ImmutableMap.<DataComponentType<?>, TooltipProvider.Getter<?>>builder();
+
+			addAll(builder, TooltipProviderRegistryImplAccessor.getFirst());
+			addAll(builder, TooltipProviderRegistryImplAccessor.getLast());
+			for (var list : TooltipProviderRegistryImplAccessor.getBefore().values())
+				addAll(builder, list);
+			for (var list : TooltipProviderRegistryImplAccessor.getAfter().values())
+				addAll(builder, list);
+
+			tooltipGetters = builder.buildKeepingLast();
+		}
+
+		return (TooltipProvider.Getter<T>) tooltipGetters.get(type);
+	}
+
+	private static void addAll(ImmutableMap.Builder<DataComponentType<?>, TooltipProvider.Getter<?>> builder, List<TooltipPairAccess<?>> pairs) {
+		for (var pair : pairs)
+			builder.put(pair.component(), pair.getter());
 	}
 
 	@Override
