@@ -1,18 +1,26 @@
 package archives.tater.disambiguation.test;
 
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.item.v1.ItemComponentTooltipProviderRegistry;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipProvider;
 
 import io.netty.buffer.ByteBuf;
 
-public final class DisambiguationTest implements ModInitializer {
+import java.util.function.Consumer;
+
+public final class DisambiguationTest implements ModInitializer, TooltipProvider {
     public static final Codec<DisambiguationTest> CODEC = MapCodec.unitCodec(new DisambiguationTest());
     public static final StreamCodec<ByteBuf, DisambiguationTest> STREAM_CODEC = StreamCodec.unit(new DisambiguationTest());
     public static final DataComponentType<DisambiguationTest> TEST = Registry.register(
@@ -42,6 +50,11 @@ public final class DisambiguationTest implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        ItemComponentTooltipProviderRegistry.addFirst(TEST);
+    }
 
+    @Override
+    public void addToTooltip(Item.TooltipContext context, Consumer<Component> consumer, TooltipFlag flag, DataComponentGetter components) {
+        consumer.accept(Component.literal("hi"));
     }
 }
